@@ -13,8 +13,9 @@ DEPENDS += "c-ares openssl python3-protobuf re2 zlib"
 SRC_URI += "file://0001-python-enable-unbundled-cross-compilation.patch \
            file://abseil-ppc-fixes.patch \
            file://0001-abseil-raw_hash_set-include-immintrin.h-instead-of-b.patch \
+           file://0001-OpenSSL-use-auto-for-X509_get_subject_name-to-handle.patch \
            "
-SRC_URI[sha256sum] = "45c4efd77dbfbb92cfebe493518c7e2a97ef3f4da2673508f81214b7493d7cca"
+SRC_URI[sha256sum] = "2abff0d9fc4ddf18b9cc5ad9c6464065eadd8166dbf752ca8321f69932173975"
 
 RDEPENDS:${PN} = "python3-protobuf python3-typing-extensions"
 
