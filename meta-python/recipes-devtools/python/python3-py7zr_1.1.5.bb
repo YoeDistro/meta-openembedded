@@ -4,7 +4,9 @@ LICENSE = "LGPL-2.1-or-later"
 SECTION = "devel/python"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=4fbd65380cdd255951079008b364516c"
 
-SRC_URI = "git://github.com/miurahr/py7zr.git;branch=master;protocol=https;tag=v${PV}"
+SRC_URI = "git://github.com/miurahr/py7zr.git;branch=master;protocol=https;tag=v${PV} \
+           file://run-ptest \
+           "
 SRCREV = "a30cd1c90d91d76e03e27911ba96d907acf29747"
 
 UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
@@ -34,14 +36,20 @@ RDEPENDS:${PN} += "\
 "
 
 RDEPENDS:${PN}-ptest += "\
-    python3-texttable \
-    python3-requests \
-    python3-pytest-httpserver \
+    python3-compile \
     python3-psutil \
+    python3-py-cpuinfo \
+    python3-pytest-benchmark \
+    python3-pytest-httpserver \
+    python3-pytest-timeout \
+    python3-requests \
+    python3-texttable \
 "
 
 do_install_ptest:append() {
-    # Remove liblzma pre-stripped binaries because they are not
-    # neeed and to avoid the already-stripped QA errors
-    rm -rf ${D}${PTEST_PATH}/tests/data/lib
+    # The liblzma binaries of other architectures are only test input. Pack
+    # them so that they are not stripped, checked or taken as shared libraries.
+    tar -C ${D}${PTEST_PATH}/tests/data --sort=name --mtime=@${SOURCE_DATE_EPOCH} \
+        --owner=0 --group=0 --numeric-owner -cf ${D}${PTEST_PATH}/tests/data/lib.tar lib
+    rm -r ${D}${PTEST_PATH}/tests/data/lib
 }
