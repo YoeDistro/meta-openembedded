@@ -4,10 +4,10 @@ LICENSE = "LGPL-2.1-or-later"
 SECTION = "devel/python"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=4fbd65380cdd255951079008b364516c"
 
-SRC_URI = "git://github.com/miurahr/py7zr.git;branch=master;protocol=https \
-           file://0001-chore-replace-pycryptodomex-with-pycryptodome.patch \
-           "
-SRCREV = "c717d21171bdc66b6370040dc95a6ce9036f4d40"
+SRC_URI = "git://github.com/miurahr/py7zr.git;branch=master;protocol=https;tag=v${PV}"
+SRCREV = "a30cd1c90d91d76e03e27911ba96d907acf29747"
+
+UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
 
 CVE_PRODUCT = "py7zr"
 
