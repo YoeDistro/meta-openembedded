@@ -7,7 +7,7 @@ HOMEPAGE = "https://github.com/fastapi/typer"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=173d405eb704b1499218013178722617"
 
-SRC_URI[sha256sum] = "10a9806f2b03a5579ab2ebce39c5daba9c268b61b1a3e485db040ea0e1342e68"
+SRC_URI[sha256sum] = "bd3dc915be19531d07f0414cef6b93353168238b323a310b48175d1c11aaedb0"
 
 inherit pypi python_pdm ptest
 
