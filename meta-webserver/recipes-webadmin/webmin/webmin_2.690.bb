@@ -18,7 +18,7 @@ SRC_URI = "${SOURCEFORGE_MIRROR}/webadmin/webmin-${PV}.tar.gz \
            file://mysql-config-fix.patch \
            file://webmin.service \
             "
-SRC_URI[sha256sum] = "9a6bed457f73993c05306646faf3fc01809082696fa3d040e296e96bbc2c8a7e"
+SRC_URI[sha256sum] = "73d8f6e33f8fcf4f333f711f6b53b4a224b77a403fd5148dc20e491ff1de71ab"
 UPSTREAM_CHECK_URI = "https://sourceforge.net/projects/webadmin/files/webmin/"
 UPSTREAM_CHECK_REGEX = "webmin/(?P<pver>\d+(\.\d+)+)/"
 
