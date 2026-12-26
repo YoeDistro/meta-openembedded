@@ -6,7 +6,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=4fbd65380cdd255951079008b364516c"
 
 inherit python_setuptools_build_meta pypi
 
-SRC_URI[sha256sum] = "b398c686960c029777afc0ed281a86f66adb956cfc3fbf6667cc6453f7b407ce"
+SRC_URI[sha256sum] = "cad470c94419125685272faff1916dfea5b08fb3955ca3ffe04bfcd7f84e4d6e"
 
 DEPENDS += "python3-setuptools-scm-native"
 
