@@ -6,8 +6,10 @@ LICENSE = "BSD-2-Clause"
 
 LIC_FILES_CHKSUM = "file://COPYING;md5=48d9210a87a24f62609b5a4f777d8dfe"
 
-SRC_URI = "git://code.videolan.org/videolan/dav1d.git;protocol=https;nobranch=1"
-SRCREV = "6c7bee685677fd997a431302be4fea8ea4017606"
+SRC_URI = "git://code.videolan.org/videolan/dav1d.git;protocol=https;branch=master;tag=${PV}"
+SRCREV = "fea5342874fecce9020b0580073962b1e4999b15"
+
+UPSTREAM_CHECK_GITTAGREGEX = "^(?P<pver>\d+(\.\d+)+)$"
 
 DEPENDS:append:x86 = " nasm-native"
 DEPENDS:append:x86-64 = " nasm-native"
