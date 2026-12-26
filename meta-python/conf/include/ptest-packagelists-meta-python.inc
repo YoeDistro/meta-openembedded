@@ -13,14 +13,28 @@ PTESTS_FAST_META_PYTHON = "\
     python3-ansicolors \
     python3-asgiref \
     python3-aspectlib \
+    python3-asyncvarlink \
     python3-betamax \
     python3-bleak \
     python3-blinker \
     python3-breathe \
     python3-cachetools \
     python3-cbor2 \
+    python3-charset-normalizer \
     python3-configobj \
     python3-construct \
+    python3-covdefaults \
+    python3-devtools \
+    python3-genson \
+    python3-invoke \
+    python3-jdatetime \
+    python3-jsbeautifier \
+    python3-libevdev \
+    python3-lorem \
+    python3-odfpy \
+    python3-olefile \
+    python3-path \
+    python3-pybcj \
     python3-pyconnman \
     python3-click \
     python3-dasbus \
@@ -76,7 +90,9 @@ PTESTS_FAST_META_PYTHON = "\
     python3-pyais \
     python3-pydantic \
     python3-pydantic-core \
+    python3-pyee \
     python3-pylint \
+    python3-pytest-httpserver \
     python3-python-dotenv \
     python3-python-multipart \
     python3-ptyprocess \
@@ -90,6 +106,7 @@ PTESTS_FAST_META_PYTHON = "\
     python3-pytest-mock \
     python3-pytest-picked \
     python3-pytest-sugar \
+    python3-python-xmp-toolkit \
     python3-pytoml \
     python3-pytz \
     python3-pyyaml-include \
@@ -101,6 +118,7 @@ PTESTS_FAST_META_PYTHON = "\
     python3-requests-toolbelt \
     python3-rich-toolkit \
     python3-schedule \
+    python3-screeninfo \
     python3-semver \
     python3-send2trash \
     python3-serpent \
@@ -115,6 +133,7 @@ PTESTS_FAST_META_PYTHON = "\
     python3-starlette \
     python3-tblib \
     python3-tenacity \
+    python3-textparser \
     python3-time-machine \
     python3-tokenize-rt \
     python3-tomli-w \
@@ -125,10 +144,13 @@ PTESTS_FAST_META_PYTHON = "\
     python3-uinput \
     python3-ujson \
     python3-u-msgpack-python \
+    python3-unidecode \
     python3-unidiff \
     python3-uritemplate \
     python3-validators \
+    python3-varlink \
     python3-waitress \
+    python3-wand \
     python3-wrapt \
     python3-wsproto \
     python3-xlrd \
@@ -141,6 +163,8 @@ PTESTS_FAST_META_PYTHON = "\
 PTESTS_SLOW_META_PYTHON = "\
     python3-arrow \
     python3-asyncpg \
+    python3-bumble \
+    python3-discovery \
     python3-django \
     python3-ecdsa \
     python3-faker \
@@ -149,18 +173,25 @@ PTESTS_SLOW_META_PYTHON = "\
     python3-lz4 \
     python3-marshmallow \
     python3-meteorjson \
+    python3-oletools \
     python3-orjson \
+    python3-pika \
+    python3-pikepdf \
     python3-pillow \
     python3-pint \
     python3-py7zr \
+    python3-pycurl \
     python3-pykickstart \
+    python3-pyppmd \
     python3-pyro5 \
     python3-pytest-localserver \
+    python3-rarfile \
     python3-scrypt \
     python3-traitlets \
     python3-typer \
     python3-uvicorn \
     python3-yappi \
+    python3-zeroconf \
 "
 
 PTESTS_PROBLEMS_META_PYTHON = "\
