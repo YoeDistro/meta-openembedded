@@ -7,7 +7,7 @@ LICENSE = "0BSD"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=09c24e9e5dd91a85f42ad51e37935780"
 
 SRC_URI = "git://github.com/orafce/orafce.git;protocol=https;branch=master;tag=VERSION_${@d.getVar('PV').replace('.', '_')}"
-SRCREV = "c03eefe5fcfe59c4a5b564676be3ffb33e191e5d"
+SRCREV = "273288a02a6996882ff1b32b325241e9c85fc861"
 
 UPSTREAM_CHECK_GITTAGREGEX = "VERSION_(?P<pver>\d+(_\d+)+)"
 
