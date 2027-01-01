@@ -22,8 +22,8 @@ Signed-off-by: Khem Raj <raj.khem@gmail.com>
 
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -59,6 +59,10 @@ endif()
- set(CMAKE_CXX_EXTENSIONS OFF)
+@@ -114,6 +114,10 @@ otbr_require_cxx17(otbr-config INTERFACE)
+ 
  set(CMAKE_EXE_LINKER_FLAGS "-rdynamic ${CMAKE_EXE_LINKER_FLAGS}")
  
 +if (CMAKE_CXX_COMPILER_ID MATCHES "GNU")

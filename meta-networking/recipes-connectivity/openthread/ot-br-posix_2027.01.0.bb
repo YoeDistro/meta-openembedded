@@ -25,8 +25,8 @@ SRC_URI = "git://github.com/openthread/ot-br-posix.git;protocol=https;branch=mai
            "
 
 # Submodules (recursively) listed in .gitmodules, at the revisions v${PV} pins
-SRCREV_otbr = "5b0d73192274a325a311e2569c5324d244beabaf"
-SRCREV_openthread = "d1f8c0a6badbfbd3ed60b5ed62e82826c6ba1a84"
+SRCREV_otbr = "eede2a2373b8f9cebc9157edd6a06109acf41578"
+SRCREV_openthread = "6dcf3c08e38f7e56355e8286443fc2da8cab7e3e"
 # v3.6.8
 SRCREV_mbedtls = "82e69999f91126589a28b70dd75b69fbcabe2711"
 SRCREV_mbedtlsfw = "ced31491c5ec907a6be533512f19dc1779230ac1"
@@ -41,14 +41,14 @@ SYSTEMD_SERVICE:${PN} = "otbr-agent.service"
 
 inherit pkgconfig cmake systemd
 
-# Use -std=c++20 for fixing
-# recipe-sysroot/usr/include/c++/15.1.0/ciso646:46:4: error: #warning "<ciso646> is deprecated in C++17, use <version> to detect implementation-specific macros" [-Werror=cpp]
-CXXFLAGS += "-std=c++20 -Wno-error=attributes"
+CXXFLAGS += "-Wno-error=attributes"
 # musl CMSG_NXTHDR mixes size_t and ptrdiff_t
 CXXFLAGS:append:libc-musl:toolchain-clang = " -Wno-error=sign-compare"
 LDFLAGS:append:riscv32 = " -latomic"
 
+# C++17 is the default, but there <ciso646> has a deprecation #warning (-Werror=cpp)
 EXTRA_OECMAKE = "-DBUILD_TESTING=OFF \
+                 -DCMAKE_CXX_STANDARD=20 \
                  -DOTBR_DBUS=ON \
                  -DOTBR_REST=ON \
                  -DOTBR_WEB=OFF \

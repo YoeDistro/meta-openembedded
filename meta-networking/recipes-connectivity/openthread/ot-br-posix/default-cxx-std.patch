@@ -1,11 +1,14 @@
-Do not hardcode C std to C99 or C++ std to C++11 if not set
-OE compilers are using newer than these standards and absl needs C++14 minimum
+Do not hardcode C std to C99 if not set
+OE compilers are using a newer standard
+
+The recipe sets the C++ standard with CMAKE_CXX_STANDARD. Don't treat clang's
+vla-cxx-extension warning as an error.
 
 Upstream-Status: Pending
 Signed-off-by: Khem Raj <raj.khem@gmail.com>
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -67,16 +67,6 @@ else()
+@@ -67,11 +67,6 @@ else()
      set(OTBR_SERVICE_TREL_URL "")
  endif()
  
@@ -14,15 +17,10 @@ Signed-off-by: Khem Raj <raj.khem@gmail.com>
 -    set(CMAKE_C_STANDARD_REQUIRED ON)
 -endif()
 -
--if(NOT CMAKE_CXX_STANDARD)
--    set(CMAKE_CXX_STANDARD 11)
--    set(CMAKE_CXX_STANDARD_REQUIRED ON)
--endif()
--
- set(CMAKE_CXX_EXTENSIONS OFF)
- set(CMAKE_EXE_LINKER_FLAGS "-rdynamic ${CMAKE_EXE_LINKER_FLAGS}")
- 
-@@ -84,6 +74,10 @@ if (CMAKE_CXX_COMPILER_ID MATCHES "GNU")
+ if(NOT CMAKE_CXX_STANDARD OR "${CMAKE_CXX_STANDARD}" MATCHES "^(98|11|14)$")
+     set(CMAKE_CXX_STANDARD 17)
+ endif()
+@@ -118,6 +113,10 @@ if (CMAKE_CXX_COMPILER_ID MATCHES "GNU")
  	add_compile_options(-Wno-error=nonnull-compare)
  endif()
  
