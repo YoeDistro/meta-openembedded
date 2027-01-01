@@ -12,7 +12,7 @@ SRC_URI = "https://hiawatha.leisink.net/files/download/hiawatha-${PV}.tar.gz \
            file://hiawatha.service \
           "
 
-SRC_URI[sha256sum] = "4535e5591c4da4284cf787f094f8126a0b4e6b01e1182ff0c8c0a50f42ee837f"
+SRC_URI[sha256sum] = "33d0cf667dcb5157616f9fc6a8d5c60fc94db062ac75ff822eb18a13644dcd7d"
 UPSTREAM_CHECK_URI = "https://hiawatha.leisink.net/files/download/"
 UPSTREAM_CHECK_REGEX = "hiawatha-(?P<pver>\d+(\.\d+)+)\.tar\.gz"
 
