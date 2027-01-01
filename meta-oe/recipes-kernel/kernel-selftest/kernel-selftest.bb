@@ -44,16 +44,18 @@ SRC_URI += "file://run-ptest \
             file://0001-selftests-net-udpgro_fwd-skip-the-UDP-tunnel-tests-w.patch \
             file://0001-selftests-net-icmp-skip-without-tcpdump.patch \
             file://0001-selftests-cgroup-wait-for-the-frozen-state-in-test_f.patch \
+            file://0001-selftests-coredump-add-settings-file-with-a-longer-t.patch \
             ${@bb.utils.contains('PACKAGECONFIG', 'mm', '${MM_PATCH}', '', d)} \
             ${@' '.join('file://%s;apply=no' % p for p in d.getVar('KERNEL_SELFTEST_BACKPORTS').split())} \
             "
 
-# Fixes merged in Linux 7.4 and tagged for stable. The sources come from the
-# kernel being built, so apply_backports skips those it already has.
+# Fixes merged in Linux 7.4, most of them tagged for stable. The sources come
+# from the kernel being built, so apply_backports skips those it already has.
 KERNEL_SELFTEST_BACKPORTS = "\
     0001-selftests-core-fix-unshare_test-with-large-fs.nr_ope.patch \
     0001-selftests-filelock-fix-the-test-plan-count-in-ofdloc.patch \
     0001-selftests-filesystems-idmapped_tmpfile-chown-the-lay.patch \
+    0001-selftests-cgroup-add-settings-file-with-a-longer-tim.patch \
 "
 
 # now we just test bpf and mm (formerly known as vm)

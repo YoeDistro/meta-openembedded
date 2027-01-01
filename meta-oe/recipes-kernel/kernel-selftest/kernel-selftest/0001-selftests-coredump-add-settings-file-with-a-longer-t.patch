@@ -1,0 +1,40 @@
+From f9c33dcc61846c2ced8f888f113d16aa71fca277 Mon Sep 17 00:00:00 2001
+From: Khem Raj <khem.raj@oss.qualcomm.com>
+Date: Fri, 1 Jan 2027 13:31:24 -0800
+Subject: [PATCH] selftests/coredump: add settings file with a longer timeout
+
+The coredump selftests have no settings file, so the kselftest runner
+stops each of them after its default of 45 seconds. That is plenty on an
+idle machine, but coredump_socket_test and coredump_socket_protocol_test
+stream the core of a process with 128 threads several times, and are
+stopped while they still make progress when CPU time is scarce:
+
+  not ok 1 selftests: coredump: coredump_socket_protocol_test # TIMEOUT 45 seconds
+
+Run times in a 4 CPU x86_64 KVM guest, with busy loops on the host
+competing for the same CPUs:
+
+  busy loops per CPU    socket_test    socket_protocol_test
+                   0             3s                      8s
+                   2             9s                     31s
+                   8            28s                    102s
+                  16            49s                    181s
+
+All test cases pass when they are given enough time. Raise the timeout
+to 300 seconds.
+
+Upstream-Status: Pending
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+---
+ tools/testing/selftests/coredump/settings | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 tools/testing/selftests/coredump/settings
+
+diff --git a/tools/testing/selftests/coredump/settings b/tools/testing/selftests/coredump/settings
+new file mode 100644
+index 0000000..694d707
+--- /dev/null
++++ b/tools/testing/selftests/coredump/settings
+@@ -0,0 +1 @@
++timeout=300
