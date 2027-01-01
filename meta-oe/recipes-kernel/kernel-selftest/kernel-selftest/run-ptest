@@ -28,6 +28,13 @@ SKIP="-S ftrace:ftracetest-ktap -S filesystems:file_stressor \
       -S seccomp:seccomp_benchmark \
       -S cgroup:test_memcontrol -S cgroup:test_kmem"
 
+# cgroup:test_cpu expects the CPU usage of its processes to match the elapsed
+# time within 1%. In a virtual machine that depends on how busy the host is,
+# so only run it on real hardware.
+if grep -q '^flags.* hypervisor' /proc/cpuinfo; then
+    SKIP="$SKIP -S cgroup:test_cpu"
+fi
+
 # sysmap_is_sealed can't tell at runtime whether the kernel seals the system
 # mappings, so skip it when the running kernel's config says it doesn't.
 if [ -r /proc/config.gz ] && \
