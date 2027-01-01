@@ -15,7 +15,7 @@ SRC_URI = "git://github.com/openthread/openthread.git;protocol=https;branch=main
            "
 
 # Submodules (recursively) listed in .gitmodules, at the revisions v${PV} pins
-SRCREV_openthread = "bc967cb5ef3f9a5cc880d2327b1c7a222768bb99"
+SRCREV_openthread = "0946f1b0894ddb52a22082da6d5f89eef50e32ec"
 # v3.6.8
 SRCREV_mbedtls = "82e69999f91126589a28b70dd75b69fbcabe2711"
 SRCREV_mbedtlsfw = "ced31491c5ec907a6be533512f19dc1779230ac1"
