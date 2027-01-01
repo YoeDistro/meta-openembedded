@@ -4,7 +4,7 @@ LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=5cac039fcc82f01141cc170b48f315d4"
 
 
-SRC_URI[sha256sum] = "31b73f4df43d647cced5a6e566240b01e9d76361064f51523730af92a4c4a171"
+SRC_URI[sha256sum] = "aeb7715ad2dbf3cf68c98178b01b6bee5804331d4edfa226c9dce87084d2eb4f"
 
 RDEPENDS:${PN} += " \
 	python3-datetime \
